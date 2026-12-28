@@ -25,9 +25,16 @@
       </div>
       <div class="drawer-body mb-2 md:mb-0">
         <ul class="nav navbar-nav me-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="#">Теория</a>
-          </li>
+          <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+              Теория
+            </button>
+            <div class="menu">
+              <a class="menu-item" href="{{ url_for('theory')}}">HTTP и HTTP-запросы</a>
+              <a class="menu-item" href="{{ url_for('theory2')}}">Виды запросов</a>
+              <a class="menu-item" href="#">Структура запроса и ньюансы</a>
+              <hr class="menu-divider">
+              <a class="menu-item" href="#">Тест по теории</a>
+            </div>
           <li class="nav-item">
             <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
               Меню
@@ -35,8 +42,6 @@
             <div class="menu">
               <a class="menu-item" href="#">Практика</a>
               <a class="menu-item" href="#">Найди ошибку</a>
-              <hr class="menu-divider">
-              <a class="menu-item" href="#">Тест по теории</a>
             </div>
           </li>
         </ul>
@@ -47,6 +52,6 @@
     <div class="d-flex flex-column align-items-center title-container">
         <h1 class="title">Тренажер HTTP</h1>
     <p>Обучающий тренажер формирования HTTP запросов</p>
-</div>
+    </div>
 </body>
 </html>

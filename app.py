@@ -10,3 +10,11 @@ templates = Jinja2Templates("templates")
 @app.get("/")
 def main(request: Request):
     return templates.TemplateResponse(request, 'index.html')
+
+@app.get("/theory")
+def theory(request: Request):
+    return templates.TemplateResponse(request, "theory.html")
+
+@app.get("/theory2")
+def theory2(request: Request):
+    return templates.TemplateResponse(request, "theory2.html")

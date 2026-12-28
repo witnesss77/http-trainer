@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script src = "/static/main.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+    <title>Теоретический раздел</title>
+</head>
+<body>
+<nav class="navbar md:navbar-expand bg-1">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ url_for('main')}}">Главная</a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarDrawerLabel">Меню</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body mb-2 md:mb-0">
+        <ul class="nav navbar-nav me-auto">
+          <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+              Теория
+            </button>
+            <div class="menu">
+              <a class="menu-item" href="{{ url_for('theory')}}">HTTP и HTTP-запросы</a>
+              <a class="menu-item" href="{{ url_for('theory2')}}">Виды запросов</a>
+              <a class="menu-item" href="#">Структура запроса и ньюансы</a>
+              <hr class="menu-divider">
+              <a class="menu-item" href="#">Тест по теории</a>
+            </div>
+          <li class="nav-item">
+            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+              Меню
+            </button>
+            <div class="menu">
+              <a class="menu-item" href="#">Практика</a>
+              <a class="menu-item" href="#">Найди ошибку</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </dialog>
+  </div>
+</nav>
+    <div class="container-fluid px-0 title-container">
+
+    <div class="text-center">
+        <h1 class="title">Раздел 1</h1>
+        <h1>Что такое HTTP и HTTP запрос</h1>
+    </div>
+
+    <div class="theory-content">
+        <p>HTTP — сетевой протокол прикладного уровня:
+            универсальное средство взаимодействия между узлами
+            как Всемирной паутины, так и изолированных веб-инфраструктур.</p>
+        <p>Основа HTTP это технология «клиент-сервер»,
+            то есть предполагается существование:</p>
+        <ul>
+            <li>Клиентов - инициируют соединение и посылают запрос к серверу</li>
+            <li>Серверов - которые ожидают соединения для получения запроса, производят необходимые действия и возвращают клиенту сообщение с результатом.</li>
+        </ul>
+
+        <img src="/static/img/t1.drawio.png" style="margin-left: 300px;">
+        <p>Первоначально протокол HTTP разрабатывался для доступа к гипертекстовым документам Интернета, поэтому основная реализациями клиента это веб-браузер.</p>
+        <p>Сервер - ПК на котором развернуто ПО, обрабатывающее HTTP(s) запросы</p>
+
+        <h2>HTTP-запросы</h2>
+        <p>Пример HTTP-запроса:</p>
+        <img src="/static/img/http-1.svg" style="width: auto; height: 600px;">
+        <p>
+        Обзор HTTP-запроса GET с заголовками:</p>
+        <p>Запросы содержат следующие элементы:</p>
+        <ul>
+            <li>HTTP-метод, обычно это глагол (GET, POST) или существительное (OPTIONS, HEAD), определяющее операцию, которую клиент хочет выполнить. Самые распространённые операции — это получение ресурса (используя GET) или отправка HTML-формы (используя POST)</li>
+            <li>Путь к ресурсу. URL ресурса не содержит элементов, которые очевидны из контекста, например протокол (http://), домен (developer.mozilla.org) или TCP-порт (80).</li>
+            <li>Версия HTTP-протокола.</li>
+            <li>Необязательные заголовки, предоставляющие дополнительную информацию для сервера.</li>
+            <li>Тело — для некоторых методов (таких как POST) содержит отправленный ресурс.</li>
+        </ul>
+        <h2>Ответы</h2>
+        <p>Пример ответа:</p>
+        <img src="/static/img/http-2.svg" style="width: auto; height: 600px;">
+        <p>Обзор HTTP-ответа '200 OK' на запрос GET, включая заголовки ответа.</p>
+        <p>Ответы содержат следующие элементы:</p>
+        <ul>
+            <li>Версия HTTP-протокола.</li>
+            <li>Код состояния, сообщающий об успешности запроса или причине неудачи.</li>
+            <li>Сообщение состояния — краткое описание кода состояния.</li>
+            <li>HTTP-заголовки, подобно заголовкам в запросах.</li>
+            <li>Необязательно: тело, содержащее получаемый ресурс.</li>
+        </ul>
+    </div>
+
+
+<div class="quiz">
+    <h2 class="text-center">Проверка знаний</h2>
+    <p class="text-center">Необязательный тест по пройденному материалу.</p>
+
+    <form id="quiz-form">
+
+        <p>1. Кто отправляет HTTP-запрос?</p>
+        <label><input type="radio" name="q1" value="0"> Сервер</label><br>
+        <label><input type="radio" name="q1" value="1"> Клиент</label><br>
+        <label><input type="radio" name="q1" value="0"> База данных</label>
+
+        <p class="mt-4">2. Какой HTTP-метод используется для получения ресурса?</p>
+        <label><input type="radio" name="q2" value="1"> GET</label><br>
+        <label><input type="radio" name="q2" value="0"> POST</label><br>
+        <label><input type="radio" name="q2" value="0"> DELETE</label>
+
+        <p class="mt-4">3. Обязательно ли наличие тела HTTP-ответа?</p>
+        <label><input type="radio" name="q3" value="0"> Да</label><br>
+        <label><input type="radio" name="q3" value="1"> Нет</label>
+
+        <div class="text-center mt-4">
+            <button type="button" class="btn btn-primary" onclick="checkQuiz()">
+                Проверить ответы
+            </button>
+
+            <p id="result" class="mt-3"></p>
+        </div>
+
+    </form>
+</div>
+
+<div class="text-center mt-4 mb-5">
+    <a href="{{ url_for('theory2') }}" class="btn btn-primary">
+        Перейти к следующему разделу 
+    </a>
+</div>
+</div>
+    
+</body>
+</html>
+
+<!-- 1 - общая теория 
+2 - виды запросов базисно
+3 - структура и состав запроса  -->

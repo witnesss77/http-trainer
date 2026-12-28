@@ -1,7 +1,28 @@
-.title{
+body{
     font-family: "Geist", sans-serif;
 }
 
 .title-container{
     padding-top: 100px;
+}
+
+.theory-content{
+    margin-left: 135px;
+}
+
+.quiz {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+    border: 1px solid #ffffff;
+    border-radius: 12px;
+}
+
+.quiz label {
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+
+.quiz input {
+    margin-right: 8px;
 }
