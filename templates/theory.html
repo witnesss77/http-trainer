@@ -16,9 +16,6 @@
 <nav class="navbar md:navbar-expand bg-1">
   <div class="container-fluid">
     <a class="navbar-brand" href="{{ url_for('main')}}">Главная</a>
-    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon" aria-hidden="true"></span>
-    </button>
     <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
       <div class="drawer-header">
         <h5 class="drawer-title" id="navbarDrawerLabel">Меню</h5>
@@ -102,23 +99,22 @@
 
 <div class="quiz">
     <h2 class="text-center">Проверка знаний</h2>
-    <p class="text-center">Необязательный тест по пройденному материалу.</p>
 
     <form id="quiz-form">
 
-        <p>1. Кто отправляет HTTP-запрос?</p>
-        <label><input type="radio" name="q1" value="0"> Сервер</label><br>
-        <label><input type="radio" name="q1" value="1"> Клиент</label><br>
-        <label><input type="radio" name="q1" value="0"> База данных</label>
+        <p>1. вопрос из бд #1</p>
+        <label><input type="radio" name="q1" value="0"> неверно</label><br>
+        <label><input type="radio" name="q1" value="1"> верно</label><br>
+        <label><input type="radio" name="q1" value="0"> неверно</label>
 
-        <p class="mt-4">2. Какой HTTP-метод используется для получения ресурса?</p>
-        <label><input type="radio" name="q2" value="1"> GET</label><br>
-        <label><input type="radio" name="q2" value="0"> POST</label><br>
-        <label><input type="radio" name="q2" value="0"> DELETE</label>
+        <p class="mt-4">2. вопрос из бд #2</p>
+        <label><input type="radio" name="q2" value="1"> верно</label><br>
+        <label><input type="radio" name="q2" value="0"> неверно</label><br>
+        <label><input type="radio" name="q2" value="0"> неверно</label>
 
-        <p class="mt-4">3. Обязательно ли наличие тела HTTP-ответа?</p>
-        <label><input type="radio" name="q3" value="0"> Да</label><br>
-        <label><input type="radio" name="q3" value="1"> Нет</label>
+        <p class="mt-4">Вопрос из бд #3</p>
+        <label><input type="radio" name="q3" value="0"> неверно</label><br>
+        <label><input type="radio" name="q3" value="1"> верно </label>
 
         <div class="text-center mt-4">
             <button type="button" class="btn btn-primary" onclick="checkQuiz()">
